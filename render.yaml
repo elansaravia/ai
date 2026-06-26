@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: phoenix-ai-agent
+    env: docker
+    plan: starter
+    autoDeploy: false
+    envVars:
+      - key: OPEN_BROWSER
+        value: false
+      - key: AI_AGENT_BACKEND
+        value: codex
+      - key: CODEX_SANDBOX
+        value: workspace-write
+      - key: CODEX_ENABLE_SEARCH
+        value: true
+      - key: PHOENIX_WEB_TOKEN
+        generateValue: true

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phoenix</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="side">
+      <div class="brand">
+        <canvas id="mark" width="56" height="56" aria-hidden="true"></canvas>
+        <div>
+          <h1>Phoenix</h1>
+          <p>Codex CLI backend</p>
+        </div>
+      </div>
+
+      <button id="reset" class="side-button" type="button">Reset chat</button>
+      <div class="status" id="status">Ready</div>
+    </aside>
+
+    <section class="chat" aria-label="Phoenix chat">
+      <div class="messages" id="messages"></div>
+
+      <form class="composer" id="form">
+        <button class="icon-button" id="voice" type="button" title="Voice prompt (Ctrl+W)" aria-label="Voice prompt">
+          <span class="mic-icon"></span>
+        </button>
+        <textarea id="input" rows="1" placeholder="Ask Phoenix to build, search, open files, or explain..."></textarea>
+        <button class="send" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

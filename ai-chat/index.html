@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phoenix AI</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="AI controls">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PX</div>
+          <div>
+            <h1>Phoenix AI</h1>
+            <p>Private browser assistant</p>
+          </div>
+        </div>
+
+        <section class="panel" aria-label="Assistant mode">
+          <h2>Mode</h2>
+          <div class="mode-list" role="radiogroup" aria-label="Assistant mode">
+            <label>
+              <input type="radio" name="mode" value="balanced" checked>
+              <span>Balanced</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="builder">
+              <span>Maker</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="brief">
+              <span>Brief</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Quick prompts">
+          <h2>Prompts</h2>
+          <button class="prompt-button" type="button" data-prompt="Make a plan for a simple AI assistant.">Plan</button>
+          <button class="prompt-button" type="button" data-prompt="Write JavaScript for a button click handler.">Code</button>
+          <button class="prompt-button" type="button" data-prompt="Build a timer app with start, pause, reset, and clean styling.">Build</button>
+          <button class="prompt-button" type="button" data-prompt="Summarize: AI assistants can answer questions, draft text, calculate, and remember notes.">Summarize</button>
+          <button class="prompt-button" type="button" data-prompt="Remember that my assistant is named Phoenix.">Remember</button>
+        </section>
+
+        <button class="clear-button" id="clearButton" type="button">Clear chat</button>
+      </aside>
+
+      <section class="chat-area" aria-label="Chat">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Local AI workspace</p>
+            <h2>Chat, plan, code, build, summarize, and remember</h2>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Local
+          </div>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <textarea id="messageInput" rows="1" placeholder="Ask the AI anything..."></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
