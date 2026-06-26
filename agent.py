@@ -66,6 +66,12 @@ CODEX_ENABLE_SEARCH = os.getenv("CODEX_ENABLE_SEARCH", "true").strip().lower() i
     "yes",
     "on",
 }
+STRICT_CODEX_BACKEND = os.getenv("STRICT_CODEX_BACKEND", "false").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+    "on",
+}
 THINKING_MUSIC = os.getenv("THINKING_MUSIC", os.getenv("BACKGROUND_MUSIC", "true")).strip().lower() in {
     "1",
     "true",
@@ -824,6 +830,7 @@ def run_codex_backend(user_input: str, memory: list[dict[str, str]]) -> str:
         "never",
         "exec",
         "--ephemeral",
+        "--skip-git-repo-check",
         "--sandbox",
         CODEX_SANDBOX,
         "--output-last-message",
@@ -894,6 +901,8 @@ def run_agent(user_input: str, memory: list[dict[str, str]]) -> str:
         try:
             return run_codex_backend(user_input, memory)
         except ToolError as exc:
+            if STRICT_CODEX_BACKEND:
+                raise
             fallback = local_agent(user_input)
             return f"{fallback}\n\nCodex backend note: {exc}"
 

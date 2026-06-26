@@ -13,5 +13,11 @@ services:
         value: workspace-write
       - key: CODEX_ENABLE_SEARCH
         value: true
+      - key: CODEX_COMMAND
+        value: codex
+      - key: STRICT_CODEX_BACKEND
+        value: true
+      - key: THINKING_MUSIC
+        value: false
       - key: PHOENIX_WEB_TOKEN
         generateValue: true

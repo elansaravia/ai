@@ -18,13 +18,15 @@ CODEX_SANDBOX=workspace-write
 CODEX_ENABLE_SEARCH=true
 PHOENIX_WEB_TOKEN=choose-a-secret-token
 CODEX_API_KEY=your-codex-or-openai-api-key
+STRICT_CODEX_BACKEND=true
+THINKING_MUSIC=false
 ```
 
 5. The platform will provide `PORT`.
 
 Important: the Dockerfile installs Codex CLI. The hosted server still needs auth.
 For non-interactive `codex exec`, set `CODEX_API_KEY` as a secret environment variable.
-If Codex auth is missing, Phoenix will still open but Codex-backed answers will fall back or fail.
+If Codex auth is missing, Phoenix will open but chat requests return the real Codex error.
 
 ## Local Docker Test
 

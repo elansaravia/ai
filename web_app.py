@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 import agent
+from agent import ToolError
 
 
 ROOT = Path(__file__).parent.resolve()
@@ -64,7 +65,12 @@ class PhoenixHandler(BaseHTTPRequestHandler):
             return
 
         memory = agent.load_memory()
-        answer = agent.run_agent(message, memory)
+        try:
+            answer = agent.run_agent(message, memory)
+        except ToolError as exc:
+            self.send_json({"error": str(exc)}, status=500)
+            return
+
         memory.extend(
             [
                 {"role": "user", "content": message},
