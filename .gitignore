@@ -10,3 +10,8 @@ conversation_memory.json
 3d-printers-in-us.txt
 3d-printers-not-in-us.txt
 large-3d-printer-names.txt
+ai-chat/
+pong/
+ponca/
+terminal_pong.ps1
+terminal_pong.py

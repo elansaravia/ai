@@ -1,0 +1,17 @@
+.git
+.agents
+.venv
+__pycache__
+*.pyc
+.env
+agent_notes.txt
+conversation_memory.json
+*.wav
+*.ics
+3d-printer-names.txt
+3d-printers-in-us.txt
+3d-printers-not-in-us.txt
+large-3d-printer-names.txt
+ai-chat
+pong
+ponca
